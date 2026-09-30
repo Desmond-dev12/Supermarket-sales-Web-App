@@ -28,7 +28,6 @@ def load_data(file_path):
    
     data["day_of_week"]= data["date"].dt.day_name()
     
-
     
     return data
 
@@ -142,8 +141,6 @@ fig_branch = px.bar(
     text="total",
     color="branch"
 )
-
-
 
 
 sales_by_product = filtered_data.groupby("product_line")["total"].sum().reset_index()
