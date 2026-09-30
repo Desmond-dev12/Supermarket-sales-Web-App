@@ -1,4 +1,4 @@
-# 📊 Supermarket Sales Dashboard
+# 📊 Supermarket Sales Web App
 
 A professional business intelligence dashboard built with Python and Streamlit to analyze supermarket sales performance across branches, product categories, customer types, and payment methods.
 
