@@ -24,6 +24,21 @@ The Supermarket Sales Dashboard transforms raw retail data into clear, actionabl
 - 📈 Time-series trend analysis for daily sales
 - 🖥️ Clean and responsive dashboard layout for business reporting
 
+## ❓ Business Questions the App Answers
+
+This dashboard is designed to help business users answer practical retail questions such as:
+
+- Which branch is generating the highest sales and gross income?
+- Which product line contributes the most revenue?
+- Which customer type spends more and how often do they purchase?
+- What payment methods are most commonly used by customers?
+- Are sales increasing or declining over time across specific dates?
+- Which days of the week or periods show the strongest sales performance?
+- Which product categories are most popular by quantity sold?
+- How do customer ratings relate to sales and product performance?
+- Which payment method and customer segment are most common in each branch?
+- Where should the business focus marketing, inventory, and staff allocation for better performance?
+
 ## 🛠️ Tech Stack
 
 - Python 3.10+
