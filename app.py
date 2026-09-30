@@ -35,9 +35,6 @@ def load_data(file_path):
 data_path = "supermarket_sales.csv" 
 data = load_data(data_path)
 
-# ==========================================
-# SIDEBAR DEVELOPER PROFILE
-# ==========================================
 st.sidebar.title("👨‍💻 Developer Profile")
 st.sidebar.write("*Desmond Pimpong*")
 st.sidebar.caption("Data Analyst &  Developer")
