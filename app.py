@@ -8,7 +8,7 @@ st.set_page_config(page_title='Supermarket Sales Dashboard', layout='wide')
 st.markdown("""
 <style>
     .header {background-color: #2C3E50;
-    color: #FFFFFF;streamlit
+    color: #FFFFFF;
     padding: 15px;
     border-radius: 10px;
     text-align: center;
@@ -42,7 +42,7 @@ st.sidebar.markdown("---")
 
 # Quick links buttons
 st.sidebar.subheader("🔗 Links & Portfolio")
-st.sidebar.link_button("📂 GitHub Repository", "https://github.com/pimpongdesmond1-dev/pharmacy-sales-dashboard")
+st.sidebar.link_button("📂 GitHub Repository", "https://github.com/Desmond-dev12/Supermarket-sales-Wep-App")
 st.sidebar.link_button("💼 LinkedIn Profile", "https://linkedin.com/in/desmond-pimpong-563899433")
 
 st.sidebar.markdown("---")
@@ -151,6 +151,7 @@ sales_by_product["total"] = sales_by_product["total"].round(1)
 avg_rating_by_product["rating"] = avg_rating_by_product["rating"].round(2)
 
 
+col1, col2 = st.columns(2)
 with col1:
     fig_product_sales = px.bar(
         sales_by_product, x="product_line",
@@ -158,35 +159,31 @@ with col1:
                 orientation="v",
                      title="sales by product line",
                      text="total",
- color_discrete_sequence=px.colors.sequential.Plasma 
+     color_discrete_sequence=px.colors.sequential.Plasma 
     )
     fig_product_sales.update_layout(showlegend=False, height=500)
     fig_product_sales.update_layout(xaxis=dict(tickangle=-60),
      margin=dict(b=100, t=40,))
+    st.plotly_chart(fig_product_sales, use_container_width=True)
 
-    
-    with col2:
-     fig_product_rating = px.bar(
-            avg_rating_by_product, x="product_line",
-                                   y="rating",
+with col2:
+    fig_product_rating = px.bar(
+        avg_rating_by_product, x="product_line",
+                               y="rating",
                          title="Average Rating by Product Line",
                          text="rating",
                          color="product_line", 
-                         
-                             
-         color_discrete_sequence=px.colors.sequential.Viridis
-
-     )
+                         color_discrete_sequence=px.colors.sequential.Viridis
+    )
     fig_product_rating.update_layout(showlegend=False, height=500)
     fig_product_rating.update_layout(xaxis=dict(tickangle=-45),
      margin=dict(b=100, t=40,))
+    st.plotly_chart(fig_product_rating, use_container_width=True)
 
 
-
-    sales_by_customer = filtered_data.groupby("customer_type")["total"].sum().reset_index()
-    sales_by_payment = filtered_data.groupby("payment")["total"].sum().reset_index()
-    sales_trend = filtered_data.groupby("date")["total"].sum().reset_index()
-
+sales_by_customer = filtered_data.groupby("customer_type")["total"].sum().reset_index()
+sales_by_payment = filtered_data.groupby("payment")["total"].sum().reset_index()
+sales_trend = filtered_data.groupby("date")["total"].sum().reset_index()
 
 
 fig_sales_by_customer = px.pie(
@@ -195,11 +192,8 @@ fig_sales_by_customer = px.pie(
                               title="Sales Distribution by Customer Type",
                               color="customer_type",
                               hole=0.4,
-                              
                               color_discrete_sequence=px.colors.sequential.Teal
-
-                            
-    )
+)
 
 
 fig_payment_sales = px.pie(sales_by_payment,
@@ -211,7 +205,6 @@ fig_payment_sales = px.pie(sales_by_payment,
                            color_discrete_sequence=px.colors.sequential.Plasma)
 
 
-
 fig_sales_trend = px.line(sales_trend,
                          x="date",
                          y="total",
@@ -219,8 +212,6 @@ fig_sales_trend = px.line(sales_trend,
                          markers=True,
                          color_discrete_sequence=["#2C3E50"]
                           )
-
-
 
 
 data["date"]=pd.to_datetime(data["date"], errors="coerce")
@@ -235,29 +226,24 @@ sales_by_day = pd.Categorical(sales_by_day["day_of_week"],
                               ordered=True)
 
 
-
-tab1, tab2, tab3 = st.tabs(["**Data Overview**", "**Sales Analytics**"])
+tab1, tab2, tab3 = st.tabs(["**Data Overview**", "**Sales Analytics**", "**Summary**"])
 with tab1:
     st.dataframe(filtered_data.head(7))
 with tab2:
     st.plotly_chart(fig_branch, use_container_width=True)
-    st.plotly_chart(fig_product_sales, use_container_width=True)
-    st.plotly_chart(fig_product_rating, use_container_width=True)
     st.plotly_chart(fig_sales_by_customer, use_container_width=True)
     st.plotly_chart(fig_payment_sales, use_container_width=True)
     st.plotly_chart(fig_sales_trend, use_container_width=True)    
 
+with tab3:
     st.divider()
     col1,col2,col3 = st.columns(3)
-with col1:
-    st.markdown("**GitHub Repository**")
-    st.markdown("[**GitHub Connect**](https://github.com/pimpongdesmond1-dev/pharmacy-sales-dashboard)")
-with col2:
-    st.markdown("**Linkedin Profile**")
-    st.markdown("[**LinkedIn Connect**](https://www.linkedin.com/in/desmond-pimpong-563899433/)")
-
-
-
+    with col1:
+        st.markdown("**GitHub Repository**")
+        st.markdown("[**GitHub Connect**](https://github.com/Desmond-dev12/Supermarket-sales-Wep-App)")
+    with col2:
+        st.markdown("**Linkedin Profile**")
+        st.markdown("[**LinkedIn Connect**](https://www.linkedin.com/in/desmond-pimpong-563899433/)")
 
 st.divider()
 
@@ -290,5 +276,4 @@ with st.expander("Executive Summary & Business Insights"):
     
 
     """)
-
 
