@@ -217,7 +217,7 @@ fig_sales_trend = px.line(sales_trend,
 data["date"]=pd.to_datetime(data["date"], errors="coerce")
 data["date"]= data["date"].ffill()
 sales_by_day = data.groupby("day_of_week")["total"].sum().reset_index()
-sales_by_day["day_of_week"] = sales_by_day["day_of_week"].round(2)
+sales_by_day["day_of_week"] = sales_by_day["day_of_week"]
 
 
 day_order = ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"]
