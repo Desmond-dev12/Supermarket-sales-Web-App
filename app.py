@@ -214,16 +214,12 @@ fig_sales_trend = px.line(sales_trend,
                           )
 
 
-data["date"]=pd.to_datetime(data["date"], errors="coerce")
-data["date"]= data["date"].ffill()
-sales_by_day = data.groupby("day_of_week")["total"].sum().reset_index()
-sales_by_day["day_of_week"] = sales_by_day["day_of_week"].round(2)
-
-
+sales_by_day = filtered_data.groupby("day_of_week", as_index=False)["total"].sum()
 day_order = ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"]
-sales_by_day = pd.Categorical(sales_by_day["day_of_week"],
-                              categories=day_order,
-                              ordered=True)
+sales_by_day["day_of_week"] = pd.Categorical(
+    sales_by_day["day_of_week"], categories=day_order, ordered=True
+)
+sales_by_day = sales_by_day.sort_values("day_of_week").reset_index(drop=True)
 
 
 tab1, tab2, tab3 = st.tabs(["**Data Overview**", "**Sales Analytics**", "**Summary**"])
