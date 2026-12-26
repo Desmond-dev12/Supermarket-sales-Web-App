@@ -31,7 +31,7 @@ def load_data(file_path):
     
     return data
 
-data_path = "supermarket_sales.csv" 
+data_path = "supermarket_sales.csv.csv" 
 data = load_data(data_path)
 
 st.sidebar.title("👨‍💻 Developer Profile")
