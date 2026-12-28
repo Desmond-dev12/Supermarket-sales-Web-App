@@ -30,9 +30,6 @@ def load_data(file_path):
     data = data.dropna(subset=["branch", "customer_type"])
     data["date"] = pd.to_datetime(data["date"],errors="coerce")
    
-    data["day_of_week"]= data["date"].dt.day_name()
-    
-    
     return data
 
 data_path = "supermarket_sales.csv.csv" 
@@ -216,18 +213,6 @@ fig_sales_trend = px.line(sales_trend,
                           )
 
 
-data["date"]=pd.to_datetime(data["date"], errors="coerce")
-data["date"]= data["date"].ffill()
-sales_by_day = data.groupby("day_of_week")["total"].sum().reset_index()
-sales_by_day["day_of_week"] = sales_by_day["day_of_week"]
-
-
-day_order = ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"]
-sales_by_day = pd.Categorical(sales_by_day["day_of_week"],
-                              categories=day_order,
-                              ordered=True)
-
-
 tab1, tab2, tab3 = st.tabs(["**Data Overview**", "**Sales Analytics**", "**Summary**"])
 with tab1:
     st.dataframe(filtered_data.head(7))
@@ -269,7 +254,7 @@ with st.expander("Executive Summary & Business Insights"):
         )
         .sort_values("total", ascending=False)
     )
-    customer_summary = ", ".join(
+    customer_mix_summary = ", ".join(
         f"{row.customer_type}: {row.share:.1f}%"
         for row in customer_shares.itertuples()
     )
@@ -280,43 +265,68 @@ with st.expander("Executive Summary & Business Insights"):
         )
         .sort_values("total", ascending=False)
     )
-    payment_summary = ", ".join(
+    payment_mix_summary = ", ".join(
         f"{row.payment}: {row.share:.1f}%"
         for row in payment_shares.itertuples()
     )
 
     peak_sales = sales_trend.loc[sales_trend["total"].idxmax()]
-    branch_summary = ", ".join(
-        f"{row.branch}: ${row.total:,.1f}"
-        for row in sales_by_branch.sort_values("branch").itertuples()
-    )
+    lowest_sales_day = sales_trend.loc[sales_trend["total"].idxmin()]
+    if len(sales_by_branch) > 1:
+        branch_insight = (
+            f"Branch **{lowest_branch['branch']}** has the lowest "
+            f"(${lowest_branch['total']:,.1f}), a difference of "
+            f"**${top_branch['total'] - lowest_branch['total']:,.1f}**."
+        )
+        branch_recommendation = (
+            f"Compare how Branch **{top_branch['branch']}** operates with "
+            f"**{lowest_branch['branch']}** before changing staffing or stock. "
+            "The branch chart shows sales totals, not profit or sales per customer."
+        )
+    else:
+        branch_insight = "It is the only branch in the current selection."
+        branch_recommendation = (
+            "Compare this branch with the other branches by clearing or changing "
+            "the branch filter before making staffing or stock decisions."
+        )
 
     st.markdown(f"""
-### **Business Insights**
+All findings below use the branches, products, customer types, and dates currently
+selected in the sidebar. Sales is the value of purchases shown in the charts, not profit.
 
-* **Branch Performance:** {branch_summary}. Branch {top_branch['branch']} leads at
-  **${top_branch['total']:,.1f}**, while branch {lowest_branch['branch']} has the lowest
-  sales at **${lowest_branch['total']:,.1f}**.
-* **Product Revenue and Satisfaction:** **{top_product['product_line']}** has the highest
-  product-line revenue at **${top_product['total']:,.1f}**. **{top_rated_product['product_line']}**
-  has the highest average rating at **{top_rated_product['rating']:.2f}**, while
-  **{lowest_rated_product['product_line']}** has the lowest average rating at
-  **{lowest_rated_product['rating']:.2f}**.
-* **Customer Segmentation:** The filtered sales are divided as follows: {customer_summary}.
-* **Payment and Daily Trend:** Payment distribution is {payment_summary}. The highest
-  daily sales occur on **{peak_sales['date'].strftime('%B %d, %Y')}** at
-  **${peak_sales['total']:,.2f}**.
+### What the charts show
 
-### **Strategic Recommendations**
+* **Branch sales:** Branch **{top_branch['branch']}** has the highest sales
+  (**${top_branch['total']:,.1f}**).
+  {branch_insight}
+* **Product sales and ratings:** **{top_product['product_line']}** brings in the most
+  sales (**${top_product['total']:,.1f}**). The highest average customer rating is for
+  **{top_rated_product['product_line']}** (**{top_rated_product['rating']:.2f} out of 10**);
+  the lowest is for **{lowest_rated_product['product_line']}**
+  (**{lowest_rated_product['rating']:.2f} out of 10**). Sales and ratings measure
+  different things, so the top seller is not necessarily the best-rated product.
+* **Customer sales mix:** {customer_mix_summary}. These percentages are each customer
+  type's share of sales dollars, not its share of customer visits.
+* **Payment sales mix:** {payment_mix_summary}. These percentages are each payment
+  method's share of sales dollars, not the number of transactions.
+* **Daily sales:** The highest sales day is **{peak_sales['date'].strftime('%B %d, %Y')}**
+  (**${peak_sales['total']:,.2f}**); the lowest is
+  **{lowest_sales_day['date'].strftime('%B %d, %Y')}**
+  (**${lowest_sales_day['total']:,.2f}**). These are daily totals in the selected date
+  range, as shown in the Daily Sales Trend chart.
 
-* Allocate inventory and promotion first to **{top_product['product_line']}**, and review
-  the quality, pricing, or merchandising of **{lowest_rated_product['product_line']}**
-  because it has the lowest average rating.
-* Compare and retain member-specific offers based on the filtered customer split
-  ({customer_summary}), while increasing engagement among the lower-share segment.
-* Use the leading payment channel in the filtered results to plan targeted campaigns,
-  especially for **{payment_shares.iloc[0]['payment']}**.
-* Review staffing and promotions around **{peak_sales['date'].strftime('%B %d, %Y')}**
-  and compare this date with other filtered peaks in the sales trend chart.
+### Recommended actions
+
+* {branch_recommendation}
+* Keep an eye on availability for **{top_product['product_line']}**. For
+  **{lowest_rated_product['product_line']}**, review customer feedback and product
+  presentation before changing its price or assortment.
+* If you want to grow the smaller customer group, test a focused offer and compare
+  sales afterward with the customer mix chart; do not treat sales share as customer
+  count.
+* Keep **{payment_shares.iloc[0]['payment']}** convenient for customers. Check for
+  checkout issues before investing in campaigns to change payment preferences.
+* Use the daily sales peaks as a prompt to review staffing and promotions, but look
+  for the same pattern across multiple weeks before making a lasting schedule change.
 """)
 
