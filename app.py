@@ -3,7 +3,7 @@ import pandas as pd
 import plotly.express as px
 
 # page config = page title
-st.set_page_config(page_title='Supermarket Sales Dashboard', layout='wide')
+st.set_page_config(page_title='Supermarket Sales Web', layout='wide')
 
 st.markdown("""
 <style>
@@ -151,8 +151,6 @@ sales_by_product["total"] = sales_by_product["total"].round(1)
 avg_rating_by_product["rating"] = avg_rating_by_product["rating"].round(2)
 
 
-col1, col2 = st.columns(2)
-with col1:
     fig_product_sales = px.bar(
         sales_by_product, x="product_line",
                           y="total",
@@ -164,9 +162,9 @@ with col1:
     fig_product_sales.update_layout(showlegend=False, height=500)
     fig_product_sales.update_layout(xaxis=dict(tickangle=-60),
      margin=dict(b=100, t=40,))
-    st.plotly_chart(fig_product_sales, use_container_width=True)
+    
 
-with col2:
+
     fig_product_rating = px.bar(
         avg_rating_by_product, x="product_line",
                                y="rating",
@@ -178,7 +176,7 @@ with col2:
     fig_product_rating.update_layout(showlegend=False, height=500)
     fig_product_rating.update_layout(xaxis=dict(tickangle=-45),
      margin=dict(b=100, t=40,))
-    st.plotly_chart(fig_product_rating, use_container_width=True)
+
 
 
 sales_by_customer = filtered_data.groupby("customer_type")["total"].sum().reset_index()
@@ -231,6 +229,8 @@ with tab1:
     st.dataframe(filtered_data.head(7))
 with tab2:
     st.plotly_chart(fig_branch, use_container_width=True)
+    st.plotly_chart(fig_product_sales, use_container_width=True)
+    st.plotly_chart(fig_product_rating, use_container_width=True)
     st.plotly_chart(fig_sales_by_customer, use_container_width=True)
     st.plotly_chart(fig_payment_sales, use_container_width=True)
     st.plotly_chart(fig_sales_trend, use_container_width=True)    
