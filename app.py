@@ -151,31 +151,31 @@ sales_by_product["total"] = sales_by_product["total"].round(1)
 avg_rating_by_product["rating"] = avg_rating_by_product["rating"].round(2)
 
 
-    fig_product_sales = px.bar(
-        sales_by_product, x="product_line",
-                          y="total",
-                orientation="v",
-                     title="sales by product line",
-                     text="total",
-     color_discrete_sequence=px.colors.sequential.Plasma 
-    )
-    fig_product_sales.update_layout(showlegend=False, height=500)
-    fig_product_sales.update_layout(xaxis=dict(tickangle=-60),
-     margin=dict(b=100, t=40,))
-    
+fig_product_sales = px.bar(
+    sales_by_product, x="product_line",
+                      y="total",
+            orientation="v",
+                 title="sales by product line",
+                 text="total",
+ color_discrete_sequence=px.colors.sequential.Plasma
+)
+fig_product_sales.update_layout(showlegend=False, height=500)
+fig_product_sales.update_layout(xaxis=dict(tickangle=-60),
+ margin=dict(b=100, t=40,))
 
 
-    fig_product_rating = px.bar(
-        avg_rating_by_product, x="product_line",
-                               y="rating",
-                         title="Average Rating by Product Line",
-                         text="rating",
-                         color="product_line", 
-                         color_discrete_sequence=px.colors.sequential.Viridis
-    )
-    fig_product_rating.update_layout(showlegend=False, height=500)
-    fig_product_rating.update_layout(xaxis=dict(tickangle=-45),
-     margin=dict(b=100, t=40,))
+
+fig_product_rating = px.bar(
+    avg_rating_by_product, x="product_line",
+                           y="rating",
+                     title="Average Rating by Product Line",
+                     text="rating",
+                     color="product_line",
+                     color_discrete_sequence=px.colors.sequential.Viridis
+)
+fig_product_rating.update_layout(showlegend=False, height=500)
+fig_product_rating.update_layout(xaxis=dict(tickangle=-45),
+ margin=dict(b=100, t=40,))
 
 
 
