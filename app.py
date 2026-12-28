@@ -300,8 +300,8 @@ with st.expander("Executive Summary & Business Insights"):
   **{top_rated_product['product_line']}** (**{top_rated_product['rating']:.2f} out of 10**);
   the lowest is for **{lowest_rated_product['product_line']}**
   (**{lowest_rated_product['rating']:.2f} out of 10**).
-* **Customer sales mix:** {customer_mix_summary}.
-* **Payment sales mix:** {payment_mix_summary}.
+* **Sales distribution by customer type:** {customer_mix_summary}.
+* **Sales distribution by payment method:** {payment_mix_summary}.
 * **Daily sales:** The highest sales day is **{peak_sales['date'].strftime('%B %d, %Y')}**
   (**${peak_sales['total']:,.2f}**); the lowest is
   **{lowest_sales_day['date'].strftime('%B %d, %Y')}**
@@ -314,7 +314,7 @@ with st.expander("Executive Summary & Business Insights"):
   **{lowest_rated_product['product_line']}**, review customer feedback and product
   presentation before changing its price or assortment.
 * To grow the smaller customer group, test a focused offer and compare sales afterward
-  with the customer mix chart.
+  with the Sales Distribution by Customer Type chart.
 * Keep **{payment_shares.iloc[0]['payment']}** convenient for customers. Check for
   checkout issues before investing in campaigns to change payment preferences.
 * Use the daily sales peaks as a prompt to review staffing and promotions, but look
