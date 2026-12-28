@@ -24,7 +24,10 @@ st.markdown("""
 def load_data(file_path):
     data = pd.read_csv(file_path,encoding="latin1")
     data.columns = data.columns.str.lower().str.strip().str.replace(" ","_")
+    data["branch"] = data["branch"].str.strip().replace("", pd.NA)
     data["customer_type"] = data["customer_type"].str.strip().str.title()
+    data["customer_type"] = data["customer_type"].replace("", pd.NA)
+    data = data.dropna(subset=["branch", "customer_type"])
     data["date"] = pd.to_datetime(data["date"],errors="coerce")
    
     data["day_of_week"]= data["date"].dt.day_name()
