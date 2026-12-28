@@ -291,9 +291,6 @@ with st.expander("Executive Summary & Business Insights"):
         )
 
     st.markdown(f"""
-All findings below use the branches, products, customer types, and dates currently
-selected in the sidebar. Sales is the value of purchases shown in the charts, not profit.
-
 ### Business Insight
 
 * **Branch sales:** Branch **{top_branch['branch']}** has the highest sales
