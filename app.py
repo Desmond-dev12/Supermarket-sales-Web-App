@@ -253,31 +253,70 @@ st.divider()
 
 st.info("Click here to view Executive Summary")
 with st.expander("Executive Summary & Business Insights"):
-    st.markdown(""" ### **Business Insights**
-    * **Balanced Branch Performance**: Revenue across A, B, C is remarkably uniform ranging between 106k and 110.5k,
-     indicating consistent regional demand without reliance on single standout store.
-    * **Category Revenue vs Satisfaction Divergence:** Food and beverages generates the highest
-     sales revenue (56.1k) and also earns the highest customer rating (7.11), while home and lifestyle
-      and  scores lowest in customer satisfaction (6.84).
-    * **Even Customer Segmentation:** Sales are split almost evenly between Members (50.8%), and Normal non-members(49.2%),
-    showing strong casual foot traffic but potential underutilization of the loyalty program.
-    * **Balanced Payment Ecosystem & Volatile Trends:** Payment methods are evenly distributed among E-wallet (34.7%), Cash (34.1%), 
-    and Credit Card (31.2%), through daily sales trends fluctuate heavily with sharp peaks reaching 7,000+ in early march.
+    top_branch = sales_by_branch.loc[sales_by_branch["total"].idxmax()]
+    lowest_branch = sales_by_branch.loc[sales_by_branch["total"].idxmin()]
+    top_product = sales_by_product.loc[sales_by_product["total"].idxmax()]
+    lowest_rated_product = avg_rating_by_product.loc[
+        avg_rating_by_product["rating"].idxmin()
+    ]
+    top_rated_product = avg_rating_by_product.loc[
+        avg_rating_by_product["rating"].idxmax()
+    ]
 
+    customer_shares = (
+        sales_by_customer.assign(
+            share=sales_by_customer["total"] / sales_by_customer["total"].sum() * 100
+        )
+        .sort_values("total", ascending=False)
+    )
+    customer_summary = ", ".join(
+        f"{row.customer_type}: {row.share:.1f}%"
+        for row in customer_shares.itertuples()
+    )
 
-    ### **Strategic Recommmendations**
-    * **Optimize Product Inventory Allocation:** Increase stock and shelf space for high- revenue like Food and Beverages while auditing
-    supplier quality for underperforming product lines like Home and Travel.
-    
-    * **Enhance Loyalty Program Value:** Introduce targeted member-only perks or points multipliers to incentivize the 49.2% non-member 
-    baseline into joining the loyalty program.
-    * **Leverage Payment Channel Promotion:** Partner with popular E-wallet providers to run promotional cashback campaigns, reducing 
-    cash-handling costs and boosting digital checkout speed.
+    payment_shares = (
+        sales_by_payment.assign(
+            share=sales_by_payment["total"] / sales_by_payment["total"].sum() * 100
+        )
+        .sort_values("total", ascending=False)
+    )
+    payment_summary = ", ".join(
+        f"{row.payment}: {row.share:.1f}%"
+        for row in payment_shares.itertuples()
+    )
 
-    * **Capitalize on Peak Sales Cycles:** Analyze time-of-day and day-of-week data behind the daily revenue spikes(near the 7,000 threshold)
-    to optimize shift staffing and dynamic promotional messaging.
-    
-    
+    peak_sales = sales_trend.loc[sales_trend["total"].idxmax()]
+    branch_summary = ", ".join(
+        f"{row.branch}: ${row.total:,.1f}"
+        for row in sales_by_branch.sort_values("branch").itertuples()
+    )
 
-    """)
+    st.markdown(f"""
+### **Business Insights**
+
+* **Branch Performance:** {branch_summary}. Branch {top_branch['branch']} leads at
+  **${top_branch['total']:,.1f}**, while branch {lowest_branch['branch']} has the lowest
+  sales at **${lowest_branch['total']:,.1f}**.
+* **Product Revenue and Satisfaction:** **{top_product['product_line']}** has the highest
+  product-line revenue at **${top_product['total']:,.1f}**. **{top_rated_product['product_line']}**
+  has the highest average rating at **{top_rated_product['rating']:.2f}**, while
+  **{lowest_rated_product['product_line']}** has the lowest average rating at
+  **{lowest_rated_product['rating']:.2f}**.
+* **Customer Segmentation:** The filtered sales are divided as follows: {customer_summary}.
+* **Payment and Daily Trend:** Payment distribution is {payment_summary}. The highest
+  daily sales occur on **{peak_sales['date'].strftime('%B %d, %Y')}** at
+  **${peak_sales['total']:,.2f}**.
+
+### **Strategic Recommendations**
+
+* Allocate inventory and promotion first to **{top_product['product_line']}**, and review
+  the quality, pricing, or merchandising of **{lowest_rated_product['product_line']}**
+  because it has the lowest average rating.
+* Compare and retain member-specific offers based on the filtered customer split
+  ({customer_summary}), while increasing engagement among the lower-share segment.
+* Use the leading payment channel in the filtered results to plan targeted campaigns,
+  especially for **{payment_shares.iloc[0]['payment']}**.
+* Review staffing and promotions around **{peak_sales['date'].strftime('%B %d, %Y')}**
+  and compare this date with other filtered peaks in the sales trend chart.
+""")
 
