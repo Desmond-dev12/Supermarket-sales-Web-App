@@ -300,12 +300,10 @@ with st.expander("Executive Summary & Business Insights"):
   **{top_rated_product['product_line']}** (**{top_rated_product['rating']:.2f} out of 10**);
   the lowest is for **{lowest_rated_product['product_line']}**
   (**{lowest_rated_product['rating']:.2f} out of 10**).
-* **Sales distribution by customer type:** **{customer_shares.iloc[0]['customer_type']}**
-  contributes the largest share of sales (**{customer_shares.iloc[0]['share']:.1f}%**).
-  The full distribution is {customer_mix_summary}.
-* **Sales distribution by payment method:** **{payment_shares.iloc[0]['payment']}**
-  contributes the largest share of sales (**{payment_shares.iloc[0]['share']:.1f}%**).
-  The full distribution is {payment_mix_summary}.
+* **Sales distribution by customer type:** {customer_mix_summary}. This shows each
+  customer type's share of total sales.
+* **Sales distribution by payment method:** {payment_mix_summary}. This shows each
+  payment method's share of total sales.
 * **Daily sales:** The highest sales day is **{peak_sales['date'].strftime('%B %d, %Y')}**
   (**${peak_sales['total']:,.2f}**); the lowest is
   **{lowest_sales_day['date'].strftime('%B %d, %Y')}**
