@@ -281,7 +281,6 @@ with st.expander("Executive Summary & Business Insights"):
         branch_recommendation = (
             f"Compare how Branch **{top_branch['branch']}** operates with "
             f"**{lowest_branch['branch']}** before changing staffing or stock. "
-            "The branch chart shows sales totals, not profit or sales per customer."
         )
     else:
         branch_insight = "It is the only branch in the current selection."
@@ -300,17 +299,13 @@ with st.expander("Executive Summary & Business Insights"):
   sales (**${top_product['total']:,.1f}**). The highest average customer rating is for
   **{top_rated_product['product_line']}** (**{top_rated_product['rating']:.2f} out of 10**);
   the lowest is for **{lowest_rated_product['product_line']}**
-  (**{lowest_rated_product['rating']:.2f} out of 10**). Sales and ratings measure
-  different things, so the top seller is not necessarily the best-rated product.
-* **Customer sales mix:** {customer_mix_summary}. These percentages are each customer
-  type's share of sales dollars, not its share of customer visits.
-* **Payment sales mix:** {payment_mix_summary}. These percentages are each payment
-  method's share of sales dollars, not the number of transactions.
+  (**{lowest_rated_product['rating']:.2f} out of 10**).
+* **Customer sales mix:** {customer_mix_summary}.
+* **Payment sales mix:** {payment_mix_summary}.
 * **Daily sales:** The highest sales day is **{peak_sales['date'].strftime('%B %d, %Y')}**
   (**${peak_sales['total']:,.2f}**); the lowest is
   **{lowest_sales_day['date'].strftime('%B %d, %Y')}**
-  (**${lowest_sales_day['total']:,.2f}**). These are daily totals in the selected date
-  range, as shown in the Daily Sales Trend chart.
+  (**${lowest_sales_day['total']:,.2f}**).
 
 ### Recommended actions
 
@@ -318,9 +313,8 @@ with st.expander("Executive Summary & Business Insights"):
 * Keep an eye on availability for **{top_product['product_line']}**. For
   **{lowest_rated_product['product_line']}**, review customer feedback and product
   presentation before changing its price or assortment.
-* If you want to grow the smaller customer group, test a focused offer and compare
-  sales afterward with the customer mix chart; do not treat sales share as customer
-  count.
+* To grow the smaller customer group, test a focused offer and compare sales afterward
+  with the customer mix chart.
 * Keep **{payment_shares.iloc[0]['payment']}** convenient for customers. Check for
   checkout issues before investing in campaigns to change payment preferences.
 * Use the daily sales peaks as a prompt to review staffing and promotions, but look
